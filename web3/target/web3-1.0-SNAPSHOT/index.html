@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线聊天室 - Web3</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="chat-container">
+    <header class="chat-header">
+        <h1>🟢 在线聊天室</h1>
+        <div class="header-controls">
+            <span id="stats" class="stats">消息: 0</span>
+            <button id="clearBtn" class="btn-clear">清空聊天</button>
+        </div>
+    </header>
+
+    <div class="chat-messages" id="messagesContainer">
+        <div class="welcome-message">
+            <p>欢迎使用在线聊天室！请输入昵称开始聊天。</p>
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <div class="input-group">
+            <input type="text" id="usernameInput" placeholder="请输入您的昵称" maxlength="20">
+            <input type="text" id="messageInput" placeholder="请输入消息内容..." maxlength="500">
+            <button id="sendBtn">发送</button>
+        </div>
+        <div class="input-hint">
+            <span>按 Enter 键快速发送消息</span>
+        </div>
+    </div>
+</div>
+
+<script src="js/chat.js"></script>
+</body>
+</html>

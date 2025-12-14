@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线聊天室 - Web3</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 登录界面 -->
+<div id="loginContainer" class="login-container">
+    <div class="login-form">
+        <div class="login-header">
+            <h1>🟢 欢迎来到在线聊天室</h1>
+            <p>请输入昵称开始聊天</p>
+        </div>
+        <div class="input-group">
+            <input type="text" id="nicknameInput" placeholder="请输入您的昵称 (2-20个字符)" maxlength="20" autofocus>
+            <button id="enterBtn" class="btn-enter">进入聊天室</button>
+        </div>
+        <div class="login-hint">
+            <span>昵称将显示给其他用户，请勿使用不文明用语</span>
+        </div>
+    </div>
+</div>
+
+<!-- 聊天室主界面 (初始隐藏) -->
+<div id="chatContainer" class="chat-container" style="display: none;">
+    <header class="chat-header">
+        <div class="user-info">
+            <span class="user-avatar">👤</span>
+            <span id="currentUser" class="username-display"></span>
+            <button id="logoutBtn" class="btn-logout">退出</button>
+        </div>
+        <h1>🟢 在线聊天室</h1>
+        <div class="header-controls">
+            <span id="stats" class="stats">消息: 0 | 在线: 0</span>
+            <button id="clearBtn" class="btn-clear">清空聊天</button>
+        </div>
+    </header>
+
+    <div class="chat-messages" id="messagesContainer">
+        <div class="welcome-message">
+            <p>欢迎使用在线聊天室！开始与大家聊天吧。</p>
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <div class="input-group">
+            <input type="text" id="messageInput" placeholder="请输入消息内容..." maxlength="500" disabled>
+            <button id="sendBtn" disabled>发送</button>
+        </div>
+        <div class="input-hint">
+            <span>按 Enter 键快速发送消息</span>
+        </div>
+    </div>
+</div>
+
+<!-- 在线用户列表侧边栏 (初始隐藏) -->
+<div id="onlineUsersSidebar" class="online-users-sidebar" style="display: none;">
+    <div class="online-users-header">
+        <h3>👥 在线用户</h3>
+        <span id="onlineUsersCount" class="online-users-count">0</span>
+    </div>
+    <div id="onlineUsersList" class="online-users-list">
+        <div style="text-align: center; color: #7f8c8d; padding: 20px;">
+            加载中...
+        </div>
+    </div>
+</div>
+
+<!-- 私聊窗口模板 (隐藏，用于克隆) -->
+<template id="privateChatTemplate">
+    <div class="private-chat-container">
+        <div class="private-chat-header">
+            <h3 class="private-chat-title">
+                💬 与 <span class="target-user-name"></span> 私聊
+                <span class="private-unread-badge unread-badge" style="display: none;"></span>
+            </h3>
+            <div>
+                <button class="btn-close-private">✕</button>
+            </div>
+        </div>
+        <div class="private-chat-messages">
+            <div style="text-align: center; color: #7f8c8d; padding: 20px;">
+                正在加载私聊记录...
+            </div>
+        </div>
+        <div class="private-chat-input">
+            <div class="private-input-group">
+                <input type="text" class="private-message-input"
+                       placeholder="发送私信..."
+                       maxlength="500">
+                <button class="private-send-btn">发送</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- 通知容器 -->
+<div id="notificationsContainer"></div>
+
+<script src="js/chat.js"></script>
+<script src="js/chat-ui.js"></script>
+</body>
+</html>
